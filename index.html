@@ -445,6 +445,7 @@
 
       function initGame(autoStart = false) {
         stopLoop();
+        state = "ready";
         const centerY = Math.floor(GRID_SIZE / 2);
         snake = [
           { x: 10, y: centerY },
@@ -461,10 +462,9 @@
         if (autoStart) {
           startGame();
         } else {
-          state = "ready";
           updateUI();
-          draw();
         }
+        draw();
       }
 
       function updateScoreDisplay() {
